@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Norte Line — Agência de Criativos</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:   #0c0c0c;
+  --dark:    #141414;
+  --dark2:   #1c1c1c;
+  --dark3:   #242424;
+  --orange:  #FF6B00;
+  --orange2: #FF8C30;
+  --orangeG: #FF4500;
+  --white:   #F2EFE9;
+  --gray:    #999;
+  --border:  rgba(255,107,0,0.15);
+  --borderW: rgba(255,255,255,0.07);
+  --green:   #20E87A;
+  --radius:  10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Barlow',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── DIAGONAL LINES BACKGROUND ── */
+body::before{
+  content:'';
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:
+    repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 120px,
+      rgba(255,107,0,0.03) 120px,
+      rgba(255,107,0,0.03) 122px
+    );
+  pointer-events:none;z-index:0;
+}
+
+/* ── HEADER ── */
+header{
+  position:sticky;top:0;z-index:200;
+  background:rgba(12,12,12,0.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2.5rem;height:64px;
+}
+.logo-wrap{display:flex;align-items:center;gap:14px;}
+.logo-icon{
+  width:42px;height:42px;position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+/* compass SVG inline */
+.logo-text{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:26px;font-weight:900;letter-spacing:4px;
+  text-transform:uppercase;line-height:1;
+}
+.logo-text .line{color:var(--orange);}
+.logo-sub{
+  font-size:9px;letter-spacing:4px;color:var(--gray);
+  text-transform:uppercase;margin-top:1px;
+}
+.header-right{display:flex;align-items:center;gap:20px;}
+.api-pill{
+  display:flex;align-items:center;gap:8px;
+  background:var(--dark2);border:1px solid var(--borderW);
+  border-radius:20px;padding:6px 14px;
+  font-size:12px;color:var(--gray);
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gray);transition:.3s;}
+.dot.ok{background:var(--green);box-shadow:0 0 6px var(--green);}
+.price-badge{
+  background:linear-gradient(135deg,var(--orange),var(--orangeG));
+  color:#fff;font-weight:700;font-size:13px;
+  padding:6px 16px;border-radius:20px;letter-spacing:1px;
+}
+
+/* ── NAV ── */
+nav{
+  background:var(--dark);
+  border-bottom:1px solid var(--borderW);
+  display:flex;gap:2px;padding:10px 2.5rem;
+  overflow-x:auto;scrollbar-width:none;position:sticky;top:64px;z-index:100;
+}
+nav::-webkit-scrollbar{display:none;}
+.nb{
+  background:transparent;border:1px solid transparent;
+  color:var(--gray);padding:7px 18px;border-radius:6px;
+  cursor:pointer;font-family:'Barlow',sans-serif;font-size:13px;font-weight:500;
+  white-space:nowrap;transition:.2s;display:flex;align-items:center;gap:6px;
+}
+.nb:hover{background:var(--dark2);color:var(--white);}
+.nb.active{
+  background:rgba(255,107,0,0.12);
+  border-color:rgba(255,107,0,0.4);
+  color:var(--orange);font-weight:600;
+}
+
+/* ── MAIN ── */
+main{position:relative;z-index:1;padding:0 2.5rem 4rem;max-width:1040px;margin:0 auto;}
+
+/* ── SECTIONS ── */
+.section{display:none;animation:fadeUp .3s ease;}
+.section.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── API BAR ── */
+.api-bar{
+  display:flex;align-items:center;gap:12px;
+  background:var(--dark2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px 20px;margin:2rem 0 1.5rem;
+}
+.api-bar label{font-size:12px;color:var(--gray);white-space:nowrap;letter-spacing:1px;text-transform:uppercase;}
+.api-bar input{
+  flex:1;background:transparent;border:none;outline:none;
+  color:var(--white);font-family:'DM Mono',monospace;font-size:13px;
+}
+.btn-sm{
+  background:var(--orange);color:#fff;border:none;
+  padding:8px 18px;border-radius:6px;cursor:pointer;
+  font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;
+  transition:.2s;white-space:nowrap;
+}
+.btn-sm:hover{background:var(--orange2);}
+
+/* ── HERO ── */
+.hero{padding:4rem 0 3rem;position:relative;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,107,0,0.1);border:1px solid rgba(255,107,0,0.3);
+  border-radius:20px;padding:6px 16px;
+  font-size:12px;color:var(--orange);letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:1.5rem;font-weight:600;
+}
+.hero h1{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(72px,13vw,130px);
+  font-weight:900;line-height:.88;
+  letter-spacing:2px;text-transform:uppercase;
+}
+.hero h1 .orange{color:var(--orange);}
+.hero h1 .stroke{
+  -webkit-text-stroke:2px var(--white);
+  color:transparent;
+}
+.hero-tagline{
+  font-size:16px;color:var(--gray);max-width:560px;
+  line-height:1.8;margin:2rem 0;
+}
+.hero-tagline strong{color:var(--white);}
+.hero-stats{
+  display:flex;gap:2rem;flex-wrap:wrap;margin-top:2.5rem;
+}
+.stat{border-left:3px solid var(--orange);padding-left:1rem;}
+.stat-num{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:32px;font-weight:800;color:var(--orange);
+}
+.stat-label{font-size:12px;color:var(--gray);letter-spacing:1px;text-transform:uppercase;}
+
+/* ── MODULE GRID ── */
+.modules{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;margin-top:3rem;
+}
+.mc{
+  background:var(--dark);border:1px solid var(--borderW);
+  border-radius:var(--radius);padding:1.5rem;
+  cursor:pointer;transition:.25s;position:relative;overflow:hidden;
+}
+.mc::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:2px;background:linear-gradient(90deg,var(--orange),transparent);
+  opacity:0;transition:.25s;
+}
+.mc:hover{border-color:rgba(255,107,0,0.3);background:var(--dark2);}
+.mc:hover::before{opacity:1;}
+.mc-icon{font-size:26px;margin-bottom:12px;}
+.mc-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:18px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;margin-bottom:6px;color:var(--white);
+}
+.mc-desc{font-size:13px;color:var(--gray);line-height:1.6;}
+.mc-arrow{
+  position:absolute;bottom:1rem;right:1rem;
+  font-size:18px;color:rgba(255,107,0,0.3);transition:.25s;
+}
+.mc:hover .mc-arrow{color:var(--orange);transform:translate(2px,-2px);}
+
+/* ── PROPOSTA ── */
+.proposta{
+  margin-top:3rem;
+  background:var(--dark);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;
+}
+.prop-header{
+  background:linear-gradient(135deg,var(--orange) 0%,var(--orangeG) 100%);
+  padding:1.5rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.prop-header h3{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:24px;font-weight:800;letter-spacing:2px;
+  text-transform:uppercase;color:#fff;
+}
+.prop-price{
+  text-align:right;
+}
+.prop-price .amount{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:38px;font-weight:900;color:#fff;letter-spacing:1px;
+}
+.prop-price .period{font-size:12px;color:rgba(255,255,255,0.8);letter-spacing:1px;}
+.prop-body{padding:2rem;}
+.services-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem;
+}
+.service-item{
+  display:flex;align-items:flex-start;gap:10px;
+  background:var(--dark2);border-radius:8px;padding:12px;
+}
+.service-check{
+  width:20px;height:20px;border-radius:50%;
+  background:rgba(255,107,0,0.15);border:1px solid rgba(255,107,0,0.4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:var(--orange);flex-shrink:0;margin-top:1px;
+}
+.service-text{font-size:13px;color:var(--white);line-height:1.5;}
+.service-text span{font-size:11px;color:var(--gray);display:block;margin-top:2px;}
+.prop-cta{
+  display:flex;gap:12px;flex-wrap:wrap;margin-top:1.5rem;
+  padding-top:1.5rem;border-top:1px solid var(--borderW);
+}
+
+/* ── SECTION HEADER ── */
+.sh{margin:2.5rem 0 1.5rem;}
+.sh h2{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:48px;font-weight:900;letter-spacing:2px;
+  text-transform:uppercase;line-height:.95;
+}
+.sh h2 .o{color:var(--orange);}
+.sh p{font-size:14px;color:var(--gray);margin-top:8px;line-height:1.6;}
+.sh .line-dec{
+  width:48px;height:3px;
+  background:linear-gradient(90deg,var(--orange),transparent);
+  margin:12px 0;
+}
+
+/* ── FORM ── */
+.fg{margin-bottom:1rem;}
+label.lbl{
+  font-size:11px;color:var(--gray);
+  letter-spacing:1.5px;text-transform:uppercase;
+  display:block;margin-bottom:6px;font-weight:600;
+}
+input,textarea,select{
+  width:100%;background:var(--dark2);
+  border:1px solid var(--borderW);border-radius:8px;
+  color:var(--white);font-family:'Barlow',sans-serif;
+  font-size:14px;padding:11px 15px;
+  transition:.2s;outline:none;resize:vertical;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:rgba(255,107,0,0.5);
+  background:var(--dark3);
+}
+select option{background:var(--dark2);}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+
+/* ── BUTTONS ── */
+.btn{
+  background:linear-gradient(135deg,var(--orange),var(--orangeG));
+  color:#fff;border:none;
+  padding:13px 30px;border-radius:8px;cursor:pointer;
+  font-family:'Barlow',sans-serif;font-size:14px;font-weight:700;
+  letter-spacing:.5px;text-transform:uppercase;
+  transition:.2s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn:hover{opacity:.88;transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,107,0,0.3);}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none;}
+.btn-ghost{
+  background:transparent;
+  border:1px solid rgba(255,107,0,0.4);
+  color:var(--orange);
+}
+.btn-ghost:hover{background:rgba(255,107,0,0.08);box-shadow:none;}
+.btn-wpp{
+  background:#25D366;
+  box-shadow:none;
+}
+.btn-wpp:hover{background:#1ebe5a;box-shadow:0 8px 24px rgba(37,211,102,0.3);}
+
+/* ── RESPONSE ── */
+.rbox{
+  background:var(--dark);border:1px solid var(--border);
+  border-radius:12px;padding:1.5rem;margin-top:1.5rem;
+  display:none;position:relative;
+}
+.rbox.show{display:block;animation:fadeUp .3s ease;}
+.rbox-label{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--orange);font-weight:700;margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.rbox-label::after{
+  content:'';flex:1;height:1px;background:var(--border);
+}
+.rbox-content{
+  font-size:14px;color:var(--white);
+  line-height:1.9;white-space:pre-wrap;word-break:break-word;
+}
+.copy-btn{
+  position:absolute;top:1rem;right:1rem;
+  background:var(--dark2);border:1px solid var(--borderW);
+  color:var(--gray);padding:5px 14px;border-radius:6px;
+  cursor:pointer;font-size:11px;font-weight:600;letter-spacing:.5px;
+  transition:.2s;text-transform:uppercase;
+}
+.copy-btn:hover{color:var(--white);border-color:rgba(255,255,255,0.2);}
+
+/* ── SPINNER ── */
+.spin{
+  width:15px;height:15px;border:2px solid rgba(255,255,255,0.2);
+  border-top-color:#fff;border-radius:50%;
+  animation:rot .6s linear infinite;
+}
+@keyframes rot{to{transform:rotate(360deg);}}
+
+/* ── N8N FLOWS ── */
+.flow-card{
+  background:var(--dark);border:1px solid var(--borderW);
+  border-radius:12px;margin-bottom:16px;overflow:hidden;
+}
+.flow-title{
+  background:var(--dark2);padding:1rem 1.5rem;
+  display:flex;align-items:center;gap:10px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:18px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  border-bottom:1px solid var(--borderW);
+}
+.flow-title .badge{
+  background:rgba(255,107,0,0.15);border:1px solid rgba(255,107,0,0.3);
+  color:var(--orange);font-size:11px;padding:2px 10px;border-radius:12px;
+  font-family:'Barlow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:1px;
+}
+.step{
+  display:flex;align-items:flex-start;gap:16px;
+  padding:1rem 1.5rem;border-bottom:1px solid var(--borderW);
+}
+.step:last-child{border:none;}
+.step-n{
+  min-width:30px;height:30px;border-radius:50%;
+  background:rgba(255,107,0,0.12);border:1px solid rgba(255,107,0,0.4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;color:var(--orange);flex-shrink:0;
+  font-family:'Barlow Condensed',sans-serif;
+}
+.step-info h4{font-size:14px;font-weight:600;color:var(--white);margin-bottom:3px;}
+.step-info p{font-size:13px;color:var(--gray);line-height:1.6;}
+.step-node{
+  display:inline-block;font-size:11px;
+  background:var(--dark3);border:1px solid var(--borderW);
+  border-radius:4px;padding:1px 8px;color:var(--orange2);
+  font-family:'DM Mono',monospace;margin-bottom:4px;
+}
+
+/* ── PROSPECTING ── */
+.pros-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.5rem;}
+.pros-tip{
+  background:var(--dark2);border:1px solid var(--borderW);
+  border-radius:8px;padding:1rem;
+}
+.pros-tip h4{font-size:13px;font-weight:600;color:var(--orange);margin-bottom:6px;}
+.pros-tip p{font-size:12px;color:var(--gray);line-height:1.6;}
+
+/* ══ HERO NEW ══ */
+.hero-kicker{
+  font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--orange);font-weight:700;margin-bottom:.5rem;
+}
+.hero-main{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(52px,10vw,108px);
+  font-weight:900;line-height:.9;
+  letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:0;
+}
+
+/* ══ PACKAGES ══ */
+.pkg-header{margin:0 0 2rem;}
+.pkg-title-wrap{margin-bottom:.5rem;}
+.pkg-h2{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:44px;font-weight:900;letter-spacing:2px;
+  text-transform:uppercase;line-height:1;
+}
+.pkg-sub{font-size:14px;color:var(--gray);margin-top:8px;line-height:1.7;max-width:640px;}
+
+.pkg-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  align-items:start;
+  margin-bottom:2rem;
+}
+.pkg-card{
+  background:var(--dark);
+  border:1px solid var(--borderW);
+  border-radius:14px;padding:1.75rem 1.5rem;
+  position:relative;transition:.25s;
+}
+.pkg-card:hover{border-color:rgba(255,255,255,0.15);}
+.pkg-featured{
+  border:2px solid var(--orange) !important;
+  background:var(--dark2);
+  transform:scale(1.02);
+  box-shadow:0 0 40px rgba(255,107,0,0.12);
+}
+.pkg-popular-badge{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--orange),var(--orangeG));
+  color:#fff;font-size:11px;font-weight:800;letter-spacing:2px;
+  text-transform:uppercase;padding:5px 18px;border-radius:20px;
+  white-space:nowrap;
+}
+.pkg-tier{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;font-weight:800;letter-spacing:4px;
+  text-transform:uppercase;color:var(--gray);margin-bottom:.5rem;
+}
+.pkg-price-wrap{
+  display:flex;align-items:baseline;gap:4px;margin-bottom:.75rem;
+}
+.pkg-currency{font-size:18px;font-weight:700;color:var(--gray);margin-top:4px;}
+.pkg-price{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:54px;font-weight:900;color:var(--white);line-height:1;
+}
+.pkg-period{font-size:14px;color:var(--gray);}
+.pkg-desc{font-size:13px;color:var(--gray);line-height:1.6;margin-bottom:1rem;}
+.pkg-divider{height:1px;background:var(--borderW);margin-bottom:1rem;}
+.pkg-list{list-style:none;padding:0;margin-bottom:1.5rem;}
+.pkg-list li{
+  display:flex;align-items:flex-start;gap:8px;
+  font-size:13px;color:var(--white);
+  padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.04);line-height:1.4;
+}
+.pkg-list li:last-child{border:none;}
+.pkg-ok{color:var(--orange);flex-shrink:0;font-size:12px;margin-top:1px;}
+.pkg-no{color:#444;flex-shrink:0;font-size:12px;margin-top:1px;}
+.pkg-btn{width:100%;justify-content:center;margin-top:auto;}
+
+/* ══ GESTOR CTA ══ */
+.gestor-cta{
+  background:var(--dark2);border:1px solid var(--border);
+  border-radius:12px;padding:1.5rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+  flex-wrap:wrap;margin-bottom:3rem;
+}
+.gestor-left{display:flex;align-items:flex-start;gap:16px;}
+.gestor-icon{
+  font-size:28px;
+  background:rgba(255,107,0,0.1);border:1px solid var(--border);
+  border-radius:10px;padding:10px;flex-shrink:0;
+}
+.gestor-left h3{font-size:16px;font-weight:600;margin-bottom:4px;}
+.gestor-left p{font-size:13px;color:var(--gray);line-height:1.6;}
+
+/* ══ AVULSOS ══ */
+.avulso-header{margin-bottom:1.5rem;}
+.avulso-grid{display:flex;flex-direction:column;gap:8px;margin-bottom:2rem;}
+.av-card{
+  background:var(--dark);border:1px solid var(--borderW);
+  border-radius:10px;padding:14px 16px;
+  display:flex;align-items:center;gap:14px;transition:.2s;
+}
+.av-card:hover{border-color:rgba(255,107,0,0.2);background:var(--dark2);}
+.av-icon{font-size:20px;flex-shrink:0;}
+.av-info{flex:1;}
+.av-name{font-size:14px;font-weight:600;color:var(--white);}
+.av-desc{font-size:12px;color:var(--gray);margin-top:2px;line-height:1.5;}
+.av-price{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:22px;font-weight:700;color:var(--orange);
+  white-space:nowrap;text-align:right;min-width:110px;
+}
+.av-price span{font-size:12px;color:var(--gray);font-family:'Barlow',sans-serif;font-weight:400;display:block;}
+.av-btn{
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(255,107,0,0.12);border:1px solid rgba(255,107,0,0.4);
+  color:var(--orange);font-size:20px;font-weight:700;
+  cursor:pointer;transition:.2s;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+.av-btn:hover{background:var(--orange);color:#fff;}
+
+/* ══ CARRINHO ══ */
+.carrinho{
+  background:var(--dark2);border:2px solid var(--border);
+  border-radius:12px;padding:1.25rem 1.5rem;margin-top:1rem;
+}
+.carr-header{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:14px;font-weight:600;color:var(--white);margin-bottom:12px;
+}
+.carr-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 0;border-bottom:1px solid var(--borderW);
+  font-size:13px;
+}
+.carr-item:last-child{border:none;}
+.carr-item-name{color:var(--white);}
+.carr-item-price{color:var(--orange);font-weight:600;font-family:'Barlow Condensed',sans-serif;font-size:16px;}
+.carr-total{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:12px;margin-top:4px;border-top:1px solid var(--border);
+  font-size:14px;font-weight:600;color:var(--gray);
+}
+
+/* ══ RESPONSIVE PACKAGES ══ */
+@media(max-width:860px){
+  .pkg-grid{grid-template-columns:1fr;}
+  .pkg-featured{transform:none;}
+}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;padding:2rem 2.5rem;
+  border-top:1px solid var(--borderW);
+  margin-top:4rem;position:relative;z-index:1;
+}
+.foot-logo{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:22px;font-weight:900;letter-spacing:4px;text-transform:uppercase;
+  margin-bottom:6px;
+}
+.foot-logo span{color:var(--orange);}
+footer p{font-size:12px;color:var(--gray);}
+footer strong{color:var(--orange);}
+
+@media(max-width:640px){
+  main{padding:0 1rem 3rem;}
+  header{padding:0 1rem;}nav{padding:8px 1rem;}
+  .g2,.g3,.services-grid,.pros-grid{grid-template-columns:1fr;}
+  .hero h1{font-size:64px;}
+  .prop-header{flex-direction:column;gap:12px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-wrap">
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="22" cy="22" r="21" stroke="rgba(255,107,0,0.3)" stroke-width="1"/>
+      <polygon points="22,4 24,20 22,18 20,20" fill="#888"/>
+      <polygon points="22,40 20,24 22,26 24,24" fill="#888"/>
+      <polygon points="4,22 20,20 18,22 20,24" fill="#888"/>
+      <polygon points="40,22 24,24 26,22 24,20" fill="#555"/>
+      <!-- NL arrow -->
+      <path d="M15 28 L15 16 L21 24 L21 16" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+      <path d="M24 28 L30 16" stroke="#FF6B00" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M28 16 L30 16 L30 18" stroke="#FF6B00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div>
+      <div class="logo-text">NORTE <span class="line">LINE</span></div>
+      <div class="logo-sub">Agência de Criativos</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="api-pill">
+      <div class="dot" id="apiDot"></div>
+      <span id="apiLabel">Claude API</span>
+    </div>
+    <div class="price-badge">R$ 2.000</div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <button class="nb active" onclick="show('home')">⬛ Hub</button>
+  <button class="nb" onclick="show('proposta')">💼 Proposta</button>
+  <button class="nb" onclick="show('inventario')">📦 Inventário</button>
+  <button class="nb" onclick="show('posicionamento')">🎯 Posicionamento</button>
+  <button class="nb" onclick="show('anuncios')">📢 Anúncios</button>
+  <button class="nb" onclick="show('prompts')">🖼️ Prompts IA</button>
+  <button class="nb" onclick="show('segmentacao')">👥 Segmentação</button>
+  <button class="nb" onclick="show('prospeccao')">🔍 Prospecção</button>
+  <button class="nb" onclick="show('n8n')">⚡ N8n</button>
+</nav>
+
+<main>
+
+<!-- API BAR -->
+<div class="api-bar">
+  <label>🔑 API Key</label>
+  <input type="password" id="apiKey" placeholder="sk-ant-api03-..." oninput="checkKey()"/>
+  <button class="btn-sm" onclick="saveKey()">Conectar Claude</button>
+</div>
+
+<!-- ════ HOME ════ -->
+<div id="home" class="section active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">🧭 Macapá · Amapá · Brasil</div>
+    <p class="hero-kicker">NORTE LINE — AGÊNCIA DE CRIATIVOS</p>
+    <h1 class="hero-main">
+      Plataforma completa<br>
+      de <span class="orange">inteligência</span><br>
+      <span class="stroke">para criativos.</span>
+    </h1>
+    <p class="hero-tagline">
+      Aqui você escolhe a melhor estratégia para o seu negócio<br>
+      ou fale com nossos gestores para um <strong>atendimento personalizado.</strong>
+    </p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:1.5rem;">
+      <button class="btn" onclick="document.getElementById('pacotes-section').scrollIntoView({behavior:'smooth'})">Ver Pacotes ↓</button>
+      <button class="btn btn-ghost" onclick="abrirWpp()">📱 Falar com um Gestor</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">7</div><div class="stat-label">Módulos de IA</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Pacotes disponíveis</div></div>
+      <div class="stat"><div class="stat-num">+12</div><div class="stat-label">Serviços avulsos</div></div>
+    </div>
+  </div>
+
+  <!-- PACOTES -->
+  <div id="pacotes-section">
+    <div class="pkg-header">
+      <div class="pkg-title-wrap">
+        <h2 class="pkg-h2">ESCOLHA SEU <span class="orange">PACOTE</span></h2>
+        <div class="line-dec"></div>
+        <p class="pkg-sub">Planos desenvolvidos para negócios locais que querem crescer com resultados reais. Sem contrato de fidelidade no primeiro mês.</p>
+      </div>
+    </div>
+
+    <div class="pkg-grid">
+
+      <!-- START -->
+      <div class="pkg-card">
+        <div class="pkg-tier">START</div>
+        <div class="pkg-price-wrap">
+          <span class="pkg-currency">R$</span>
+          <span class="pkg-price">890</span>
+          <span class="pkg-period">/mês</span>
+        </div>
+        <p class="pkg-desc">Ideal para quem está começando a anunciar e quer dar os primeiros passos no tráfego pago com profissionalismo.</p>
+        <div class="pkg-divider"></div>
+        <ul class="pkg-list">
+          <li><span class="pkg-ok">✓</span> Gestão Meta Ads (1 campanha)</li>
+          <li><span class="pkg-ok">✓</span> 8 criativos por mês com IA</li>
+          <li><span class="pkg-ok">✓</span> Copy básico de anúncios</li>
+          <li><span class="pkg-ok">✓</span> 1 relatório mensal</li>
+          <li><span class="pkg-ok">✓</span> Suporte via WhatsApp (dias úteis)</li>
+          <li><span class="pkg-no">✗</span> <span style="color:var(--gray)">Google Ads</span></li>
+          <li><span class="pkg-no">✗</span> <span style="color:var(--gray)">Segmentação avançada</span></li>
+          <li><span class="pkg-no">✗</span> <span style="color:var(--gray)">Automação N8n</span></li>
+        </ul>
+        <button class="btn btn-ghost pkg-btn" onclick="selecionarPacote('START','890')">Contratar Start</button>
+      </div>
+
+      <!-- PRO — MAIS VENDIDO -->
+      <div class="pkg-card pkg-featured">
+        <div class="pkg-popular-badge">🔥 MAIS VENDIDO</div>
+        <div class="pkg-tier" style="color:var(--orange)">PRO</div>
+        <div class="pkg-price-wrap">
+          <span class="pkg-currency" style="color:var(--orange)">R$</span>
+          <span class="pkg-price" style="color:var(--white)">1.990</span>
+          <span class="pkg-period">/mês</span>
+        </div>
+        <p class="pkg-desc">O pacote completo para negócios que querem escalar. Tráfego pago, criativos profissionais e estratégia integrada.</p>
+        <div class="pkg-divider" style="background:rgba(255,107,0,0.4)"></div>
+        <ul class="pkg-list">
+          <li><span class="pkg-ok">✓</span> Meta Ads completo (campanhas ilimitadas)</li>
+          <li><span class="pkg-ok">✓</span> Google Ads (Search + Display)</li>
+          <li><span class="pkg-ok">✓</span> 20 criativos por mês com IA</li>
+          <li><span class="pkg-ok">✓</span> Copy profissional (AIDA + PAS + Hook)</li>
+          <li><span class="pkg-ok">✓</span> Estratégia de segmentação completa</li>
+          <li><span class="pkg-ok">✓</span> Relatórios semanais + análise de dados</li>
+          <li><span class="pkg-ok">✓</span> Prompts de imagem para IA (Nano Banana)</li>
+          <li><span class="pkg-ok">✓</span> Suporte prioritário via WhatsApp</li>
+        </ul>
+        <button class="btn pkg-btn" style="width:100%;justify-content:center" onclick="selecionarPacote('PRO','1.990')">Contratar Pro</button>
+      </div>
+
+      <!-- ELITE -->
+      <div class="pkg-card">
+        <div class="pkg-tier">ELITE</div>
+        <div class="pkg-price-wrap">
+          <span class="pkg-currency">R$</span>
+          <span class="pkg-price">3.490</span>
+          <span class="pkg-period">/mês</span>
+        </div>
+        <p class="pkg-desc">Para empresas que querem dominância de mercado. Tudo do Pro mais automações, TikTok e gestor dedicado.</p>
+        <div class="pkg-divider"></div>
+        <ul class="pkg-list">
+          <li><span class="pkg-ok">✓</span> Tudo do Pacote Pro</li>
+          <li><span class="pkg-ok">✓</span> TikTok Ads gerenciado</li>
+          <li><span class="pkg-ok">✓</span> 40+ criativos por mês</li>
+          <li><span class="pkg-ok">✓</span> Automação N8n configurada</li>
+          <li><span class="pkg-ok">✓</span> Posicionamento de marca completo</li>
+          <li><span class="pkg-ok">✓</span> Reunião estratégica mensal (presencial)</li>
+          <li><span class="pkg-ok">✓</span> Gestor dedicado exclusivo</li>
+          <li><span class="pkg-ok">✓</span> Análise de concorrentes mensal</li>
+        </ul>
+        <button class="btn btn-ghost pkg-btn" onclick="selecionarPacote('ELITE','3.490')">Contratar Elite</button>
+      </div>
+
+    </div><!-- /pkg-grid -->
+
+    <!-- CTA GESTOR -->
+    <div class="gestor-cta">
+      <div class="gestor-left">
+        <div class="gestor-icon">🧭</div>
+        <div>
+          <h3>Não sabe qual pacote escolher?</h3>
+          <p>Fale com um de nossos gestores. Faremos um diagnóstico gratuito do seu negócio e indicamos a melhor estratégia.</p>
+        </div>
+      </div>
+      <button class="btn btn-wpp" onclick="abrirWpp()">📱 Falar com um Gestor — Grátis</button>
+    </div>
+
+    <!-- SERVIÇOS AVULSOS -->
+    <div class="avulso-header">
+      <h2 class="pkg-h2">SERVIÇOS <span class="orange">AVULSOS</span></h2>
+      <div class="line-dec"></div>
+      <p class="pkg-sub">Contrate apenas o que você precisa. Combine serviços e monte seu próprio pacote personalizado.</p>
+    </div>
+
+    <div class="avulso-grid">
+      <div class="av-card">
+        <div class="av-icon">📣</div>
+        <div class="av-info">
+          <div class="av-name">Gestão Meta Ads</div>
+          <div class="av-desc">Criação, otimização e relatório de campanhas no Facebook e Instagram</div>
+        </div>
+        <div class="av-price">R$ 590<span>/mês</span></div>
+        <button class="av-btn" onclick="selecionarAvulso('Gestão Meta Ads','590')">+</button>
+      </div>
+      <div class="av-card">
+        <div class="av-icon">🔍</div>
+        <div class="av-info">
+          <div class="av-name">Gestão Google Ads</div>
+          <div class="av-desc">Search, Display e Shopping — palavras-chave, lances e otimização</div>
+        </div>
+        <div class="av-price">R$ 590<span>/mês</span></div>
+        <button class="av-btn" onclick="selecionarAvulso('Gestão Google Ads','590')">+</button>
+      </div>
+      <div class="av-card">
+        <div class="av-icon">🎵</div>
+        <div class="av-info">
+          <div class="av-name">Gestão TikTok Ads</div>
+          <div class="av-desc">Campanhas de vídeo e engajamento na plataforma de maior crescimento</div>
+        </div>
+        <div class="av-price">R$ 690<span>/mês</span></div>
+        <button class="av-btn" onclick="selecionarAvulso('Gestão TikTok Ads','690')">+</button>
+      </div>
+      <div class="av-card">
+        <div class="av-icon">🖼️</div>
+        <div class="av-info">
+          <div class="av-name">Pack Criativos IA</div>
+          <div class="av-desc">10 peças visuais geradas com IA (Nano Banana / Recraft) otimizadas</div>
+        </div>
+        <div class="av-price">R$ 390<span>/mês</span></div>
+        <button class="av-btn" onclick="selecionarAvulso('Pack Criativos IA (10 peças)','390')">+</button>
+      </div>
+      <div class="av-card">
+        <div class="av-icon">✍️</div>
+        <div class="av-info">
+          <div class="av-name">Copy de Anúncios</div>
+          <div class="av-desc">Textos persuasivos em AIDA, PAS e Hook para até 3 campanhas</div>
+        </div>
+        <div class="av-price">R$ 350<span>/mês</span></div>
+        <button class="av-btn" onclick="selecionarAvulso('Copy de Anúncios','350')">+</button>
+      </div>
+      <div class="av-card">
+        <div class="av-icon">👥</div>
+        <div class="av-info">
+          <div class="av-name">Estratégia de Segmentação</div>
+          <div class="av-desc">Personas, públicos e funil completo para uma campanha</div>
+        </div>
+        <div class="av-price">R$ 490<span>único</span></div>
+        <button class="av-btn" onclick="selecionarAvulso('Estratégia de Segmentação','490')">+</button>
+      </div>
+      <div class="av-card">
+        <div class="av-icon">📊</div>
+        <div class="av-info">
+          <div class="av-name">Relatório + Análise</div>
+          <div class="av-desc">Análise completa de performance com insights e recomendações</div>
+        </div>
+        <div class="av-price">R$ 290<span>/mês</span></div>
+        <button class="av-btn" onclick="selecionarAvulso('Relatório e Análise de Performance','290')">+</button>
+      </div>
+      <div class="av-card">
+        <div class="av-icon">⚡</div>
+        <div class="av-info">
+          <div class="av-name">Setup Automação N8n</div>
+          <div class="av-desc">Configuração de fluxo de automação para criativos ou prospecção</div>
+        </div>
+        <div class="av-price">R$ 790<span>único</span></div>
+        <button class="av-btn" onclick="selecionarAvulso('Setup Automação N8n','790')">+</button>
+      </div>
+      <div class="av-card">
+        <div class="av-icon">🎯</div>
+        <div class="av-info">
+          <div class="av-name">Posicionamento de Marca</div>
+          <div class="av-desc">Declaração de posicionamento, UVP, voz da marca e pilares</div>
+        </div>
+        <div class="av-price">R$ 890<span>único</span></div>
+        <button class="av-btn" onclick="selecionarAvulso('Posicionamento de Marca','890')">+</button>
+      </div>
+    </div>
+
+    <!-- CARRINHO DE SERVIÇOS -->
+    <div id="carrinho" class="carrinho" style="display:none">
+      <div class="carr-header">
+        <span>🛒 Seu Pedido Personalizado</span>
+        <button class="copy-btn" onclick="limparCarrinho()">Limpar</button>
+      </div>
+      <div id="carr-items"></div>
+      <div class="carr-total">
+        <span>Total estimado:</span>
+        <span id="carr-total-val" style="color:var(--orange);font-weight:700;font-size:18px;">R$ 0</span>
+      </div>
+      <button class="btn btn-wpp" style="width:100%;justify-content:center;margin-top:12px" onclick="enviarCarrinho()">📱 Enviar Pedido via WhatsApp</button>
+    </div>
+
+  </div><!-- /pacotes-section -->
+
+  <!-- MÓDULOS DA IA -->
+  <div style="margin-top:3.5rem">
+    <div class="pkg-title-wrap" style="margin-bottom:1.5rem">
+      <h2 class="pkg-h2">FERRAMENTAS <span class="orange">DA PLATAFORMA</span></h2>
+      <div class="line-dec"></div>
+      <p class="pkg-sub">Acesse os módulos de inteligência artificial para gerar conteúdo, análises e estratégias para seus clientes.</p>
+    </div>
+    <div class="modules">
+      <div class="mc" onclick="show('inventario')"><div class="mc-icon">📦</div><div class="mc-title">Inventário</div><div class="mc-desc">Analise o negócio do cliente, mapeie produtos e oportunidades</div><div class="mc-arrow">↗</div></div>
+      <div class="mc" onclick="show('posicionamento')"><div class="mc-icon">🎯</div><div class="mc-title">Posicionamento</div><div class="mc-desc">Defina voz da marca, UVP e posicionamento estratégico</div><div class="mc-arrow">↗</div></div>
+      <div class="mc" onclick="show('anuncios')"><div class="mc-icon">📢</div><div class="mc-title">Anúncios</div><div class="mc-desc">Copy para Meta, Google, TikTok — frameworks AIDA e PAS</div><div class="mc-arrow">↗</div></div>
+      <div class="mc" onclick="show('prompts')"><div class="mc-icon">🖼️</div><div class="mc-title">Prompts IA</div><div class="mc-desc">Prompts para Nano Banana, Recraft e Midjourney</div><div class="mc-arrow">↗</div></div>
+      <div class="mc" onclick="show('segmentacao')"><div class="mc-icon">👥</div><div class="mc-title">Segmentação</div><div class="mc-desc">Públicos, personas e estratégia de targeting</div><div class="mc-arrow">↗</div></div>
+      <div class="mc" onclick="show('prospeccao')"><div class="mc-icon">🔍</div><div class="mc-title">Prospecção</div><div class="mc-desc">Identifique empresas locais e gere mensagens personalizadas</div><div class="mc-arrow">↗</div></div>
+      <div class="mc" onclick="show('n8n')"><div class="mc-icon">⚡</div><div class="mc-title">Automação N8n</div><div class="mc-desc">Fluxos prontos para automatizar sua agência inteira</div><div class="mc-arrow">↗</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════ PROPOSTA ════ -->
+<div id="proposta" class="section">
+  <div class="sh">
+    <h2>PROPOSTA <span class="o">COMERCIAL</span></h2>
+    <div class="line-dec"></div>
+    <p>Pacote completo de gestão de criativos e tráfego pago para empresas locais</p>
+  </div>
+
+  <div class="proposta">
+    <div class="prop-header">
+      <div>
+        <h3>🧭 Pacote Norte Line — Completo</h3>
+        <p style="font-size:13px;color:rgba(255,255,255,0.8);margin-top:4px;">Criativos que geram resultados. Mais vendas, mais clientes, mais crescimento.</p>
+      </div>
+      <div class="prop-price">
+        <div class="amount">R$ 2.000</div>
+        <div class="period">/ MÊS</div>
+      </div>
+    </div>
+    <div class="prop-body">
+      <div class="services-grid">
+        <div class="service-item">
+          <div class="service-check">✓</div>
+          <div class="service-text">Gestão de Tráfego Pago
+            <span>Meta Ads + Google Ads — criação, otimização e relatórios semanais</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-check">✓</div>
+          <div class="service-text">Criativos com IA
+            <span>Imagens e vídeos gerados com Nano Banana / Recraft otimizados para conversão</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-check">✓</div>
+          <div class="service-text">Copy Profissional
+            <span>Textos de anúncio em frameworks AIDA, PAS e Hook-Story-Offer</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-check">✓</div>
+          <div class="service-text">Análise de Público
+            <span>Personas, segmentação e estratégia de funil completo</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-check">✓</div>
+          <div class="service-text">Relatório Mensal Detalhado
+            <span>Métricas, insights e recomendações estratégicas em linguagem simples</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-check">✓</div>
+          <div class="service-text">Suporte via WhatsApp
+            <span>Atendimento ágil durante dias úteis para dúvidas e ajustes</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-check">✓</div>
+          <div class="service-text">Estratégia de Posicionamento
+            <span>Análise de mercado, concorrência e posicionamento da marca</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-check">✓</div>
+          <div class="service-text">Automação de Processos
+            <span>N8n configurado para gerar criativos e relatórios automaticamente</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:rgba(255,107,0,0.06);border:1px solid rgba(255,107,0,0.2);border-radius:10px;padding:1.2rem;margin-bottom:1.5rem;">
+        <p style="font-size:13px;color:var(--white);line-height:1.8;">
+          💡 <strong style="color:var(--orange);">Por que R$ 2.000?</strong> Agências tradicionais cobram R$ 3.500 a R$ 8.000 pelo mesmo serviço. A Norte Line entrega resultados premium com custo justo para o empresário local de Macapá e região. Você paga por resultado, não por horas.
+        </p>
+      </div>
+
+      <div class="prop-cta">
+        <button class="btn" onclick="gerarProposta()">✍️ Gerar Proposta Personalizada com IA</button>
+        <button class="btn btn-wpp" onclick="abrirWpp()">📱 Fechar Contrato via WhatsApp</button>
+        <button class="btn btn-ghost" onclick="copyProposta()">📋 Copiar Proposta</button>
+      </div>
+
+      <div class="rbox" id="resp-proposta" style="margin-top:1rem;">
+        <div class="rbox-label">Proposta personalizada — Norte Line</div>
+        <button class="copy-btn" onclick="copyResp('proposta')">Copiar</button>
+        <div class="rbox-content" id="content-proposta"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh" style="margin-top:2.5rem;">
+    <h2>GERAR PROPOSTA <span class="o">IA</span></h2>
+    <div class="line-dec"></div>
+    <p>Preencha os dados do cliente e gere uma proposta personalizada</p>
+  </div>
+  <div class="g2">
+    <div class="fg"><label class="lbl">Nome do Cliente / Empresa</label>
+      <input type="text" id="prop-nome" placeholder="Ex: Restaurante Sabor do Norte"/></div>
+    <div class="fg"><label class="lbl">Segmento</label>
+      <input type="text" id="prop-seg" placeholder="Ex: Restaurante, Clínica, Loja..."/></div>
+  </div>
+  <div class="fg"><label class="lbl">Principal problema / dor do cliente</label>
+    <textarea id="prop-dor" rows="2" placeholder="Ex: Tem um ótimo produto mas ninguém sabe, perdendo clientes para concorrente, nunca anunciou online..."></textarea></div>
+  <div class="fg"><label class="lbl">Meta do cliente</label>
+    <input type="text" id="prop-meta" placeholder="Ex: Dobrar o faturamento em 3 meses, abrir segunda unidade, lotar agenda..."/></div>
+  <button class="btn" onclick="callClaude('proposta')">✍️ Gerar Proposta Personalizada</button>
+</div>
+
+<!-- ════ INVENTÁRIO ════ -->
+<div id="inventario" class="section">
+  <div class="sh">
+    <h2>ANÁLISE DE <span class="o">INVENTÁRIO</span></h2>
+    <div class="line-dec"></div>
+    <p>Mapeie tudo que o cliente tem para vender — produtos, diferenciais e oportunidades</p>
+  </div>
+  <div class="fg"><label class="lbl">URL ou Nome do Negócio</label>
+    <input type="text" id="inv-url" placeholder="https://siteCliente.com.br ou Nome da empresa"/></div>
+  <div class="fg"><label class="lbl">Descreva o negócio</label>
+    <textarea id="inv-desc" rows="5" placeholder="Descreva produtos, serviços, tempo de mercado, localização, diferenciais...&#10;Ex: Loja de móveis planejados em Macapá, 5 anos no mercado, faz projetos sob medida, atende classe média..."></textarea></div>
+  <div class="g2">
+    <div class="fg"><label class="lbl">Segmento</label>
+      <select id="inv-seg">
+        <option>Varejo / E-commerce</option>
+        <option>Alimentação / Restaurante</option>
+        <option>Saúde / Beleza / Estética</option>
+        <option>Serviços B2B</option>
+        <option>Imobiliária / Construção</option>
+        <option>Educação / Cursos</option>
+        <option>Moda / Vestuário</option>
+        <option>Tecnologia / Software</option>
+        <option>Automotivo</option>
+        <option>Pets</option>
+        <option>Outro</option>
+      </select></div>
+    <div class="fg"><label class="lbl">Principal concorrente</label>
+      <input type="text" id="inv-conc" placeholder="Quem é o principal rival?"/></div>
+  </div>
+  <button class="btn" onclick="callClaude('inventario')"><span>🔍</span> Analisar Inventário</button>
+  <div class="rbox" id="resp-inventario">
+    <div class="rbox-label">Análise de Inventário — Norte Line</div>
+    <button class="copy-btn" onclick="copyResp('inventario')">Copiar</button>
+    <div class="rbox-content" id="content-inventario"></div>
+  </div>
+</div>
+
+<!-- ════ POSICIONAMENTO ════ -->
+<div id="posicionamento" class="section">
+  <div class="sh">
+    <h2>POSICIONAMENTO DE <span class="o">MARKETING</span></h2>
+    <div class="line-dec"></div>
+    <p>Defina posicionamento estratégico, voz da marca e proposta de valor única</p>
+  </div>
+  <div class="g2">
+    <div class="fg"><label class="lbl">Nome da Marca</label>
+      <input type="text" id="pos-marca" placeholder="Ex: Clínica Sorrir Bem"/></div>
+    <div class="fg"><label class="lbl">Principal concorrente</label>
+      <input type="text" id="pos-conc" placeholder="Quem é o rival principal?"/></div>
+  </div>
+  <div class="fg"><label class="lbl">O que torna esse negócio ÚNICO?</label>
+    <textarea id="pos-dif" rows="3" placeholder="Ex: Único serviço de limpeza a seco ecológico de Macapá, entrega no mesmo dia, 10 anos de garantia..."></textarea></div>
+  <div class="g2">
+    <div class="fg"><label class="lbl">Público-alvo</label>
+      <input type="text" id="pos-pub" placeholder="Ex: Mulheres 28-45, Macapá, classe B"/></div>
+    <div class="fg"><label class="lbl">Tom desejado</label>
+      <select id="pos-tom">
+        <option>Profissional e confiável</option>
+        <option>Jovem e descontraído</option>
+        <option>Luxo e exclusividade</option>
+        <option>Popular e acessível</option>
+        <option>Especialista técnico</option>
+        <option>Emocional e inspirador</option>
+        <option>Divertido / Irreverente</option>
+      </select></div>
+  </div>
+  <button class="btn" onclick="callClaude('posicionamento')"><span>🎯</span> Definir Posicionamento</button>
+  <div class="rbox" id="resp-posicionamento">
+    <div class="rbox-label">Posicionamento Estratégico — Norte Line</div>
+    <button class="copy-btn" onclick="copyResp('posicionamento')">Copiar</button>
+    <div class="rbox-content" id="content-posicionamento"></div>
+  </div>
+</div>
+
+<!-- ════ ANÚNCIOS ════ -->
+<div id="anuncios" class="section">
+  <div class="sh">
+    <h2>GERADOR DE <span class="o">ANÚNCIOS</span></h2>
+    <div class="line-dec"></div>
+    <p>Copy profissional de alta conversão para Meta, Google, TikTok e mais</p>
+  </div>
+  <div class="g2">
+    <div class="fg"><label class="lbl">Produto / Serviço</label>
+      <input type="text" id="ad-prod" placeholder="O que está sendo anunciado?"/></div>
+    <div class="fg"><label class="lbl">Plataforma</label>
+      <select id="ad-plat">
+        <option>Meta Ads (Facebook + Instagram)</option>
+        <option>Google Ads (Search)</option>
+        <option>TikTok Ads</option>
+        <option>Instagram Stories / Reels</option>
+        <option>WhatsApp Business</option>
+        <option>YouTube Ads</option>
+        <option>LinkedIn Ads</option>
+      </select></div>
+  </div>
+  <div class="g3">
+    <div class="fg"><label class="lbl">Objetivo</label>
+      <select id="ad-obj">
+        <option>Gerar Leads</option>
+        <option>Vendas diretas</option>
+        <option>Tráfego para site</option>
+        <option>Reconhecimento</option>
+        <option>Mensagens WhatsApp</option>
+        <option>Engajamento</option>
+      </select></div>
+    <div class="fg"><label class="lbl">Formato</label>
+      <select id="ad-fmt">
+        <option>Headline + Texto + CTA</option>
+        <option>Carrossel (3 slides)</option>
+        <option>Story / Reels roteiro</option>
+        <option>Anúncio longo detalhado</option>
+        <option>5 variações para A/B Test</option>
+      </select></div>
+    <div class="fg"><label class="lbl">Framework</label>
+      <select id="ad-fw">
+        <option>AIDA (Atenção→Interesse→Desejo→Ação)</option>
+        <option>PAS (Problema→Agitação→Solução)</option>
+        <option>Hook → Story → Offer</option>
+        <option>BAB (Before→After→Bridge)</option>
+        <option>Mix de todos</option>
+      </select></div>
+  </div>
+  <div class="fg"><label class="lbl">Oferta / Benefício principal</label>
+    <textarea id="ad-of" rows="2" placeholder="Ex: 30% de desconto só esta semana, frete grátis, consulta gratuita, garantia de 1 ano..."></textarea></div>
+  <div class="fg"><label class="lbl">Perfil do público</label>
+    <input type="text" id="ad-pub" placeholder="Ex: Mães 30-45 anos, interessadas em decoração, Macapá-AP"/></div>
+  <button class="btn" onclick="callClaude('anuncios')"><span>✍️</span> Gerar Anúncios</button>
+  <div class="rbox" id="resp-anuncios">
+    <div class="rbox-label">Copy de Anúncios — Norte Line</div>
+    <button class="copy-btn" onclick="copyResp('anuncios')">Copiar</button>
+    <div class="rbox-content" id="content-anuncios"></div>
+  </div>
+</div>
+
+<!-- ════ PROMPTS ════ -->
+<div id="prompts" class="section">
+  <div class="sh">
+    <h2>PROMPTS PARA <span class="o">IA DE IMAGEM</span></h2>
+    <div class="line-dec"></div>
+    <p>Prompts otimizados para Nano Banana, Recraft, Midjourney e Stable Diffusion</p>
+  </div>
+  <div class="g2">
+    <div class="fg"><label class="lbl">Tipo de visual</label>
+      <select id="pr-tipo">
+        <option>Anúncio de produto</option>
+        <option>Post para feed (quadrado)</option>
+        <option>Story / Reels vertical</option>
+        <option>Banner publicitário</option>
+        <option>Foto lifestyle com modelo</option>
+        <option>Identidade visual / Branding</option>
+        <option>Infográfico criativo</option>
+      </select></div>
+    <div class="fg"><label class="lbl">Ferramenta</label>
+      <select id="pr-tool">
+        <option>Nano Banana</option>
+        <option>Recraft.ai</option>
+        <option>Midjourney v6</option>
+        <option>Stable Diffusion XL</option>
+        <option>DALL-E 3</option>
+        <option>Adobe Firefly</option>
+        <option>Ideogram</option>
+      </select></div>
+  </div>
+  <div class="fg"><label class="lbl">Descreva o visual</label>
+    <textarea id="pr-desc" rows="3" placeholder="Ex: Prato de comida nordestina num restaurante moderno em Macapá, luz dourada, fundo bokeh, estilo editorial, apetitoso..."></textarea></div>
+  <div class="g3">
+    <div class="fg"><label class="lbl">Estilo</label>
+      <select id="pr-estilo">
+        <option>Fotorrealista</option>
+        <option>Flat / Ilustração</option>
+        <option>Minimalista clean</option>
+        <option>Colorido / Vibrante</option>
+        <option>Dark / Premium</option>
+        <option>Vintage / Retrô</option>
+        <option>Futurista / Tech</option>
+        <option>Aquarela / Arte</option>
+      </select></div>
+    <div class="fg"><label class="lbl">Proporção</label>
+      <select id="pr-prop">
+        <option>9:16 (Stories/Reels)</option>
+        <option>1:1 (Feed quadrado)</option>
+        <option>16:9 (YouTube/Banner)</option>
+        <option>4:5 (Feed retrato)</option>
+      </select></div>
+    <div class="fg"><label class="lbl">Quantidade</label>
+      <select id="pr-qtd">
+        <option>3 prompts</option>
+        <option>5 prompts</option>
+        <option>8 prompts</option>
+        <option>10 prompts</option>
+      </select></div>
+  </div>
+  <button class="btn" onclick="callClaude('prompts')"><span>🖼️</span> Gerar Prompts</button>
+  <div class="rbox" id="resp-prompts">
+    <div class="rbox-label">Prompts para IA — Norte Line</div>
+    <button class="copy-btn" onclick="copyResp('prompts')">Copiar</button>
+    <div class="rbox-content" id="content-prompts"></div>
+  </div>
+</div>
+
+<!-- ════ SEGMENTAÇÃO ════ -->
+<div id="segmentacao" class="section">
+  <div class="sh">
+    <h2>ESTRATÉGIA DE <span class="o">SEGMENTAÇÃO</span></h2>
+    <div class="line-dec"></div>
+    <p>Personas, públicos e estratégia de targeting baseada no perfil real do cliente</p>
+  </div>
+  <div class="fg"><label class="lbl">Negócio / Produto</label>
+    <input type="text" id="seg-neg" placeholder="Ex: Clínica de Estética Facial em Macapá"/></div>
+  <div class="g3">
+    <div class="fg"><label class="lbl">Ticket médio</label>
+      <select id="seg-tick">
+        <option>Até R$ 100</option>
+        <option>R$ 100 – R$ 500</option>
+        <option>R$ 500 – R$ 2.000</option>
+        <option>R$ 2.000 – R$ 10.000</option>
+        <option>Acima de R$ 10.000</option>
+      </select></div>
+    <div class="fg"><label class="lbl">Cidade / Região</label>
+      <input type="text" id="seg-cid" placeholder="Ex: Macapá, AP"/></div>
+    <div class="fg"><label class="lbl">Plataforma</label>
+      <select id="seg-plat">
+        <option>Meta Ads</option>
+        <option>Google Ads</option>
+        <option>TikTok Ads</option>
+        <option>Multi-plataforma</option>
+      </select></div>
+  </div>
+  <div class="fg"><label class="lbl">Perfil do cliente atual</label>
+    <textarea id="seg-at" rows="3" placeholder="Descreva quem são os atuais clientes — idade, profissão, comportamento, dores, desejos..."></textarea></div>
+  <button class="btn" onclick="callClaude('segmentacao')"><span>👥</span> Montar Segmentação</button>
+  <div class="rbox" id="resp-segmentacao">
+    <div class="rbox-label">Estratégia de Segmentação — Norte Line</div>
+    <button class="copy-btn" onclick="copyResp('segmentacao')">Copiar</button>
+    <div class="rbox-content" id="content-segmentacao"></div>
+  </div>
+</div>
+
+<!-- ════ PROSPECÇÃO ════ -->
+<div id="prospeccao" class="section">
+  <div class="sh">
+    <h2>PROSPECÇÃO <span class="o">LOCAL</span></h2>
+    <div class="line-dec"></div>
+    <p>Identifique empresas que precisam de anúncios e gere mensagens personalizadas de contato</p>
+  </div>
+  <div class="pros-grid">
+    <div class="pros-tip">
+      <h4>🚩 Sinais de alerta rápido</h4>
+      <p>Instagram parado há meses · Sem reviews no Google · Sem site · Pouco engajamento · Concorrentes anunciando e eles não</p>
+    </div>
+    <div class="pros-tip">
+      <h4>🎯 Alvo ideal Norte Line</h4>
+      <p>Negócio local com faturamento R$15k+/mês · Já tem produto validado · Quer crescer · Nunca fez tráfego profissional</p>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="fg"><label class="lbl">Cidade / Bairro</label>
+      <input type="text" id="pros-cid" placeholder="Ex: Macapá, Centro / Trem"/></div>
+    <div class="fg"><label class="lbl">Segmento alvo</label>
+      <select id="pros-seg">
+        <option>Todos os segmentos</option>
+        <option>Alimentação / Restaurantes</option>
+        <option>Saúde / Clínicas</option>
+        <option>Beleza / Estética</option>
+        <option>Moda / Vestuário</option>
+        <option>Imobiliário</option>
+        <option>Educação / Cursos</option>
+        <option>Automotivo</option>
+        <option>Pets</option>
+        <option>Supermercados / Varejo</option>
+      </select></div>
+  </div>
+  <div class="fg"><label class="lbl">Perfil da Norte Line (sua agência)</label>
+    <textarea id="pros-ag" rows="2" placeholder="Ex: Agência de tráfego pago e criativos em Macapá, especialista em Meta Ads, cases de resultados comprovados..."></textarea></div>
+  <div class="fg"><label class="lbl">Canal de prospecção</label>
+    <select id="pros-can">
+      <option>WhatsApp (mensagem direta)</option>
+      <option>Instagram (DM)</option>
+      <option>E-mail frio</option>
+      <option>Ligação telefônica (roteiro)</option>
+      <option>Visita presencial (script)</option>
+    </select></div>
+  <button class="btn" onclick="callClaude('prospeccao')"><span>🔍</span> Analisar + Gerar Mensagens</button>
+  <div class="rbox" id="resp-prospeccao">
+    <div class="rbox-label">Prospecção — Norte Line</div>
+    <button class="copy-btn" onclick="copyResp('prospeccao')">Copiar</button>
+    <div class="rbox-content" id="content-prospeccao"></div>
+  </div>
+</div>
+
+<!-- ════ N8N ════ -->
+<div id="n8n" class="section">
+  <div class="sh">
+    <h2>AUTOMAÇÕES <span class="o">N8N</span></h2>
+    <div class="line-dec"></div>
+    <p>Fluxos prontos para automatizar a Norte Line do início ao fim</p>
+  </div>
+
+  <div class="flow-card">
+    <div class="flow-title">⚡ Fluxo 1 — Criativo Automático <span class="badge">Alta Prioridade</span></div>
+    <div class="step"><div class="step-n">1</div><div class="step-info"><div class="step-node">Webhook Trigger</div><h4>Recebe briefing do cliente</h4><p>Form no site ou WhatsApp envia: nome, produto, objetivo do anúncio, público e orçamento</p></div></div>
+    <div class="step"><div class="step-n">2</div><div class="step-info"><div class="step-node">Anthropic (Claude Sonnet)</div><h4>Gera 3 variações de copy</h4><p>Claude cria headline + texto + CTA em diferentes frameworks (AIDA, PAS, Hook) para o produto</p></div></div>
+    <div class="step"><div class="step-n">3</div><div class="step-info"><div class="step-node">HTTP Request → Nano Banana / Recraft</div><h4>Gera o criativo visual</h4><p>Prompt otimizado enviado via API para gerar imagem do anúncio automaticamente</p></div></div>
+    <div class="step"><div class="step-n">4</div><div class="step-info"><div class="step-node">Google Drive Node</div><h4>Salva na pasta do cliente</h4><p>Copy + imagem salvos organizados em: /Clientes/[Nome]/[Data]/[Produto]</p></div></div>
+    <div class="step"><div class="step-n">5</div><div class="step-info"><div class="step-node">WhatsApp Business API</div><h4>Envia para aprovação</h4><p>Cliente recebe criativos prontos no WhatsApp para aprovar ou solicitar ajustes</p></div></div>
+  </div>
+
+  <div class="flow-card">
+    <div class="flow-title">📨 Fluxo 2 — Prospecção Diária Automática <span class="badge">Vendas</span></div>
+    <div class="step"><div class="step-n">1</div><div class="step-info"><div class="step-node">Schedule Trigger → 09:00 diário</div><h4>Ativa todo dia de manhã</h4><p>Fluxo disparado automaticamente às 9h de segunda a sexta</p></div></div>
+    <div class="step"><div class="step-n">2</div><div class="step-info"><div class="step-node">Google Sheets Node</div><h4>Busca empresas não contatadas</h4><p>Lê planilha de prospectos, filtra quem ainda não recebeu mensagem nos últimos 30 dias</p></div></div>
+    <div class="step"><div class="step-n">3</div><div class="step-info"><div class="step-node">Anthropic (Claude) — Loop</div><h4>Personaliza cada mensagem</h4><p>Claude gera mensagem única para cada empresa com base no segmento, nome e dor específica</p></div></div>
+    <div class="step"><div class="step-n">4</div><div class="step-info"><div class="step-node">WhatsApp / Gmail Node</div><h4>Envia e registra</h4><p>Mensagem enviada + planilha atualizada com data/hora do contato automaticamente</p></div></div>
+  </div>
+
+  <div class="flow-card">
+    <div class="flow-title">📊 Fluxo 3 — Relatório Semanal <span class="badge">Retenção</span></div>
+    <div class="step"><div class="step-n">1</div><div class="step-info"><div class="step-node">Cron → Sexta 18:00</div><h4>Dispara toda sexta</h4></div></div>
+    <div class="step"><div class="step-n">2</div><div class="step-info"><div class="step-node">Meta Graph API + Google Ads API</div><h4>Coleta métricas da semana</h4><p>Impressões, cliques, CPL, CPC, ROAS, conversões por campanha e cliente</p></div></div>
+    <div class="step"><div class="step-n">3</div><div class="step-info"><div class="step-node">Claude — Análise + Insights</div><h4>Interpreta e gera recomendações</h4><p>IA analisa o que funcionou, o que não funcionou e sugere ajustes para semana seguinte</p></div></div>
+    <div class="step"><div class="step-n">4</div><div class="step-info"><div class="step-node">WhatsApp → Cliente</div><h4>Relatório em linguagem simples</h4><p>Cliente recebe resumo direto no WhatsApp: "Esta semana seus anúncios geraram X leads por R$Y cada"</p></div></div>
+  </div>
+
+  <div style="margin-top:1.5rem">
+    <label class="lbl">Dúvida específica sobre N8n + Claude</label>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <input type="text" id="n8n-q" placeholder="Ex: Como conectar Claude com Airtable no N8n? Como fazer loop em lista de clientes?"/>
+      <button class="btn" style="white-space:nowrap" onclick="callClaude('n8n')">Perguntar IA</button>
+    </div>
+  </div>
+  <div class="rbox" id="resp-n8n">
+    <div class="rbox-label">Suporte N8n — Norte Line</div>
+    <button class="copy-btn" onclick="copyResp('n8n')">Copiar</button>
+    <div class="rbox-content" id="content-n8n"></div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="foot-logo">NORTE <span>LINE</span></div>
+  <p>Agência de Criativos · Macapá, Amapá · Powered by <strong>Claude AI</strong></p>
+  <p style="margin-top:6px;">Criativos que geram resultados. Mais vendas, mais clientes, mais crescimento.</p>
+</footer>
+
+<script>
+/* ── CART ── */
+let carrinho=[];
+function selecionarPacote(nome,preco){
+  const msg=`Olá! Tenho interesse no Pacote ${nome} da Norte Line — R$ ${preco}/mês. Pode me enviar mais detalhes?`;
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+function selecionarAvulso(nome,preco){
+  carrinho.push({nome,preco:parseInt(preco.replace('.','')),precoStr:preco});
+  renderCarrinho();
+}
+function renderCarrinho(){
+  const c=document.getElementById('carrinho');
+  const items=document.getElementById('carr-items');
+  const total=document.getElementById('carr-total-val');
+  if(!carrinho.length){c.style.display='none';return;}
+  c.style.display='block';
+  items.innerHTML=carrinho.map((i,idx)=>`
+    <div class="carr-item">
+      <span class="carr-item-name">${i.nome}</span>
+      <span style="display:flex;align-items:center;gap:10px">
+        <span class="carr-item-price">R$ ${i.precoStr}</span>
+        <button onclick="removerItem(${idx})" style="background:transparent;border:none;color:var(--gray);cursor:pointer;font-size:16px;line-height:1">×</button>
+      </span>
+    </div>`).join('');
+  const t=carrinho.reduce((a,i)=>a+i.preco,0);
+  total.textContent='R$ '+t.toLocaleString('pt-BR');
+}
+function removerItem(i){carrinho.splice(i,1);renderCarrinho();}
+function limparCarrinho(){carrinho=[];renderCarrinho();}
+function enviarCarrinho(){
+  if(!carrinho.length)return;
+  const lista=carrinho.map(i=>`• ${i.nome} — R$ ${i.precoStr}`).join('\n');
+  const t=carrinho.reduce((a,i)=>a+i.preco,0).toLocaleString('pt-BR');
+  const msg=`Olá, Norte Line! Tenho interesse nos seguintes serviços:\n\n${lista}\n\n💰 Total: R$ ${t}\n\nPoderia me enviar mais detalhes?`;
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+
+let apiKey='';
+const SYSTEM=`Você é o Cérebro Criativo da Norte Line — Agência de Criativos em Macapá, Amapá, Brasil.
+Missão: gerar estratégias, copies e análises de marketing de alta conversão para empresas locais.
+Tom: direto, profissional, com foco em resultado. Use emojis para organizar seções.
+Escreva SEMPRE em português do Brasil. Seja específico e prático.`;
+
+function checkKey(){
+  const k=document.getElementById('apiKey').value.trim();
+  const ok=k.startsWith('sk-ant-')&&k.length>20;
+  document.getElementById('apiDot').classList.toggle('ok',ok);
+  document.getElementById('apiLabel').textContent=ok?'Claude conectado':'Claude API';
+}
+function saveKey(){
+  apiKey=document.getElementById('apiKey').value.trim();
+  checkKey();
+  if(apiKey)alert('✅ API Key conectada! Todos os módulos estão prontos.');
+}
+
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  const map=['home','proposta','inventario','posicionamento','anuncios','prompts','segmentacao','prospeccao','n8n'];
+  const i=map.indexOf(id);
+  if(i>=0)document.querySelectorAll('.nb')[i].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function v(id){const e=document.getElementById(id);return e?e.value.trim():'';}
+
+function buildPrompt(s){
+  const ag='Norte Line — Agência de Criativos (Macapá, Amapá, Brasil)';
+  switch(s){
+    case'proposta':return`Monte uma PROPOSTA COMERCIAL personalizada da ${ag} para este cliente:
+
+Cliente: ${v('prop-nome')} | Segmento: ${v('prop-seg')}
+Principal dor: ${v('prop-dor')}
+Meta do cliente: ${v('prop-meta')}
+Valor do pacote: R$ 2.000/mês
+
+Escreva uma proposta profissional com:
+1. 📋 DIAGNÓSTICO — problema identificado no negócio do cliente
+2. 💡 SOLUÇÃO NORTE LINE — como vamos resolver especificamente
+3. 📦 O QUE ESTÁ INCLUÍDO — lista dos entregáveis mensais
+4. 📈 RESULTADO ESPERADO — metas realistas em 30/60/90 dias
+5. 💰 INVESTIMENTO — R$ 2.000/mês + ROI projetado
+6. ✅ PRÓXIMOS PASSOS — como fechar e começar
+7. 🤝 GARANTIA — o que oferecemos de segurança ao cliente
+
+Tom: persuasivo, confiante, focado em resultado. Personalize para o segmento do cliente.`;
+
+    case'inventario':return`Você é o estrategista-chefe da ${ag}. Analise e faça o INVENTÁRIO COMPLETO:
+
+Negócio: ${v('inv-url')} | Segmento: ${v('inv-seg')}
+Descrição: ${v('inv-desc')}
+Concorrente: ${v('inv-conc')}
+
+Gere análise estruturada:
+1. 🏪 RESUMO DO NEGÓCIO
+2. 📦 INVENTÁRIO DE PRODUTOS/SERVIÇOS — com preços estimados
+3. ⭐ DIFERENCIAIS COMPETITIVOS — o que esse negócio tem de único
+4. 💢 DORES E OBJEÇÕES DO CLIENTE FINAL
+5. 🚀 OPORTUNIDADES DE MARKETING — o que explorar nos anúncios
+6. ⚠️ FRAQUEZAS — o que precisa ser trabalhado na comunicação
+7. 🎣 HOOKS SUGERIDOS — 5 ganchos poderosos para usar nos anúncios
+8. 🏆 OFERTA IRRESISTÍVEL SUGERIDA — a grande oferta para converter`;
+
+    case'posicionamento':return`Você é o estrategista de marca da ${ag}. Monte o POSICIONAMENTO COMPLETO:
+
+Marca: ${v('pos-marca')} | Concorrente: ${v('pos-conc')}
+Diferencial: ${v('pos-dif')}
+Público: ${v('pos-pub')} | Tom: ${v('pos-tom')}
+
+Entregue:
+1. 🎯 DECLARAÇÃO DE POSICIONAMENTO — "Para [público], [marca] é a [categoria] que [diferencial] porque [razão de crença]"
+2. 💬 VOZ DA MARCA — 5 atributos + 3 exemplos de como escrever (como SIM / como NÃO)
+3. 🏆 PROPOSTA DE VALOR ÚNICA (UVP) — em 1 frase poderosa
+4. 📊 POSICIONAMENTO VS CONCORRENTE — análise comparativa
+5. 🧭 3 PILARES DE COMUNICAÇÃO — mensagens-chave com exemplos
+6. 🚫 TERRITÓRIO PROIBIDO — o que nunca falar
+7. 📱 COMO APLICAR NAS REDES — exemplos práticos por plataforma`;
+
+    case'anuncios':return`Você é o copywriter-chefe da ${ag}. Crie ANÚNCIOS de alta conversão:
+
+Produto: ${v('ad-prod')} | Plataforma: ${v('ad-plat')}
+Objetivo: ${v('ad-obj')} | Formato: ${v('ad-fmt')}
+Framework: ${v('ad-fw')} | Público: ${v('ad-pub')}
+Oferta: ${v('ad-of')}
+
+Para cada anúncio inclua:
+🎣 HOOK (primeiros 3 segundos que param o scroll)
+📝 CORPO — desenvolvimento persuasivo
+🎬 CTA — chamada para ação irresistível
+🖼️ DICA DE CRIATIVO — como deve ser a imagem/vídeo
+
+Use o framework ${v('ad-fw')}. Adapte para contexto brasileiro e regional.
+Escreva em linguagem que converte, não em linguagem corporativa.`;
+
+    case'prompts':return`Você é o diretor de arte da ${ag}, especialista em prompts para IA generativa.
+
+Ferramenta: ${v('pr-tool')} | Tipo: ${v('pr-tipo')}
+Visual desejado: ${v('pr-desc')}
+Estilo: ${v('pr-estilo')} | Proporção: ${v('pr-prop')}
+Quantidade: ${v('pr-qtd')}
+
+Para cada prompt:
+🇬🇧 PROMPT EM INGLÊS — completo e otimizado para ${v('pr-tool')}
+🇧🇷 TRADUÇÃO — referência em português
+⚙️ PARÂMETROS TÉCNICOS — específicos da ferramenta (--ar, style, cfg, etc.)
+🔀 VARIAÇÃO A/B — versão alternativa para teste
+
+Prompts devem ser detalhados, descritivos e gerar resultados profissionais para anúncios. Inclua elementos de composição, iluminação, câmera, cor.`;
+
+    case'segmentacao':return`Você é o especialista em mídia paga da ${ag}. Monte SEGMENTAÇÃO COMPLETA:
+
+Negócio: ${v('seg-neg')} | Ticket: ${v('seg-tick')}
+Cidade: ${v('seg-cid')} | Plataforma: ${v('seg-plat')}
+Clientes atuais: ${v('seg-at')}
+
+Entregue:
+1. 👤 PERSONA PRINCIPAL — perfil com nome fictício, rotina, dores, desejos, onde passa tempo online
+2. 👥 PERSONA SECUNDÁRIA — segundo público potencial
+3. 🎯 PÚBLICOS FRIOS — interesses e comportamentos específicos para configurar na plataforma
+4. 🌡️ PÚBLICOS QUENTES — retargeting e lookalike sugeridos
+5. 🔥 ESTRATÉGIA DE FUNIL — topo / meio / fundo com ações diferentes
+6. 💰 DISTRIBUIÇÃO DE ORÇAMENTO — % por público e temperatura
+7. 📅 CRONOGRAMA DE TESTES — o que testar primeiro e por quê
+8. 📊 MÉTRICAS DE SUCESSO — KPIs para acompanhar`;
+
+    case'prospeccao':return`Você é o head de novos negócios da ${ag}. Faça análise de prospecção:
+
+Cidade: ${v('pros-cid')} | Segmento: ${v('pros-seg')}
+Agência: ${v('pros-ag')}
+Canal: ${v('pros-can')}
+
+Entregue:
+1. 🔍 ANÁLISE DO MERCADO LOCAL — situação típica desse segmento em cidades como Macapá
+2. 🚩 COMO IDENTIFICAR QUEM PRECISA — sinais online e offline de alerta
+3. 📋 5 PERFIS DE EMPRESAS IDEAIS para prospectar neste segmento
+4. 💬 3 MENSAGENS DE PROSPECÇÃO para ${v('pros-can')}:
+   — Abordagem DOR (problema que eles têm)
+   — Abordagem RESULTADO (o que vão ganhar)
+   — Abordagem GANCHO/CURIOSIDADE
+5. 📞 SCRIPT DE FOLLOW-UP — o que falar se não responderem em 48h
+6. 🏆 PITCH DE 30 SEGUNDOS — para presencial ou ligação
+7. ❌ ERROS DE PROSPECÇÃO — o que NUNCA falar/fazer`;
+
+    case'n8n':return`Você é especialista em N8n e automação de marketing da ${ag}.
+
+Pergunta: ${v('n8n-q')}
+
+Contexto: Agência de criativos em Macapá usando N8n para:
+- Automatizar geração de criativos com Claude AI
+- Prospecção automática via WhatsApp
+- Relatórios semanais com dados do Meta Ads e Google Ads
+- Integração com Recraft/Nano Banana para imagens
+
+Responda de forma prática e técnica. Inclua:
+- Nodes necessários e configuração
+- Exemplos de JSON quando relevante  
+- Dicas para evitar erros comuns
+- Alternativas se a abordagem principal tiver limitações`;
+
+    default:return'';
+  }
+}
+
+async function callClaude(section){
+  if(!apiKey){alert('⚠️ Conecte sua API Key do Claude primeiro!\n\nInsira sua chave no campo no topo da página.');return;}
+  const prompt=buildPrompt(section);
+  if(!prompt)return;
+  const rbox=document.getElementById('resp-'+section);
+  const cont=document.getElementById('content-'+section);
+  const btn=event.target.closest('button');
+  const orig=btn.innerHTML;
+  rbox.classList.add('show');
+  cont.textContent='';
+  btn.disabled=true;
+  btn.innerHTML='<div class="spin"></div> Gerando com Claude...';
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:2500,
+        system:SYSTEM,
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    const data=await res.json();
+    if(data.error)throw new Error(data.error.message);
+    cont.textContent=data.content[0].text;
+  }catch(e){
+    cont.textContent='❌ Erro: '+e.message+'\n\nVerifique se sua API Key está correta e tente novamente.';
+  }
+  btn.disabled=false;
+  btn.innerHTML=orig;
+}
+
+function gerarProposta(){callClaude('proposta');}
+
+function copyResp(id){
+  const el=document.getElementById('content-'+id);
+  if(!el||!el.textContent){alert('Gere o conteúdo primeiro!');return;}
+  navigator.clipboard.writeText(el.textContent).then(()=>{
+    const btn=document.querySelector('#resp-'+id+' .copy-btn');
+    btn.textContent='✓ Copiado!';
+    setTimeout(()=>btn.textContent='Copiar',2000);
+  });
+}
+
+function copyProposta(){
+  const texto=`🧭 PROPOSTA COMERCIAL — NORTE LINE\nAgência de Criativos · Macapá, AP\n\n📦 PACOTE COMPLETO — R$ 2.000/mês\n\n✅ Gestão de Tráfego Pago (Meta + Google)\n✅ Criativos com IA (Nano Banana / Recraft)\n✅ Copy Profissional (AIDA, PAS, Hook)\n✅ Análise de Público e Segmentação\n✅ Relatório Mensal Detalhado\n✅ Suporte via WhatsApp\n✅ Estratégia de Posicionamento\n✅ Automação de Processos (N8n)\n\n💬 "Criativos que geram resultados. Mais vendas, mais clientes, mais crescimento."\n\n📱 Entre em contato para fechar: [SEU WHATSAPP]`;
+  navigator.clipboard.writeText(texto).then(()=>alert('✅ Proposta copiada!'));
+}
+
+function abrirWpp(){
+  const msg=encodeURIComponent('Olá! Tenho interesse no pacote da Norte Line — R$ 2.000/mês. Pode me enviar mais detalhes?');
+  window.open('https://wa.me/?text='+msg,'_blank');
+}
+</script>
+</body>
+</html>
